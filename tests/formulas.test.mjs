@@ -18,6 +18,11 @@ verificar(perto(calcular('2 MeasuredCount + 1', 'contagem', { MeasuredCount: 3 }
 verificar(perto(calcular('max(MeasuredLinear, 10) ^ 2', 'linear', { MeasuredLinear: 4 }).valor, 100), 'max e potência');
 verificar(perto(calcular('SurfaceArea * PitchFactor', 'linear', { SurfaceArea: 100, PitchFactor: 1.25 }).valor, 125), 'várias variáveis');
 
+console.log('Nome de variável escrito errado: a mensagem sugere o certo');
+verificar(/(quis dizer|did you mean) MeasuredArea\?/.test(analisar('measurearea', 'area').erro || ''), '"measurearea" (minúsculas, sem o d) → quis dizer MeasuredArea?');
+verificar(/(quis dizer|did you mean) MeasuredArea\?/.test(analisar('MeasuredArea2', 'area').erro || ''), '"MeasuredArea2" → quis dizer MeasuredArea?');
+verificar(!/(quis dizer|did you mean)/.test(analisar('Banana * 2', 'area').erro || ''), 'nome sem parecido nenhum: sem sugestão');
+
 console.log('Fórmulas recusadas (segurança e clareza)');
 const recusar = [
   ['import({}, {override: true})', 'area', 'import'],

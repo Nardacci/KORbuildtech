@@ -4113,4 +4113,5 @@ export const EN = {
   'Local marcado pelo endereço. Confira no mapa.': 'Location set from the address. Check it on the map.',
   'Endereço exato não encontrado: marquei a cidade. Ajuste no mapa.': 'Exact address not found: I marked the city. Adjust it on the map.',
   'Abrir o desenho para medir': 'Open the drawing to measure',
+  'quis dizer': 'did you mean',
 };

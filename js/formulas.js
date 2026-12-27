@@ -83,6 +83,20 @@ export const VALORES_DE_TESTE = {
 const OPERADORES = ['add', 'subtract', 'multiply', 'divide', 'unaryMinus', 'unaryPlus', 'pow'];
 const cache = new Map();
 
+/* Nome de variável escrito errado (maiúscula/minúscula ou uma letra a mais/a menos): devolve o nome certo mais parecido, ou null. */
+function pareceCom(nome, validos) {
+  const a = String(nome).toLowerCase();
+  const dist = (x, y) => {
+    const d = Array.from({ length: x.length + 1 }, (_, i) => [i].concat(Array(y.length).fill(0)));
+    for (let j = 1; j <= y.length; j++) d[0][j] = j;
+    for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    return d[x.length][y.length];
+  };
+  let melhor = null, menor = 3;
+  for (const v of validos) { const k = dist(a, v.toLowerCase()); if (k < menor) { menor = k; melhor = v; } }
+  return melhor;
+}
+
 /* Confere a fórmula. Devolve { ok, compilada, variaveis } ou { erro }. */
 export function analisar(formula, tipo) {
   if (!M) return { erro: tr('Motor de fórmulas ainda não carregou.') };
@@ -105,7 +119,7 @@ export function analisar(formula, tipo) {
       if (pai && pai.type === 'FunctionNode' && caminho === 'fn') return;
       if (permitidas.includes(n.name)) usadas.add(n.name);
       else if (VARIAVEIS.some((v) => v.nome === n.name)) problemas.push(n.name + (' ' + tr('não existe numa condição deste tipo')));
-      else problemas.push((tr('variável desconhecida:') + ' ') + n.name);
+      else { const par = pareceCom(n.name, permitidas); problemas.push((tr('variável desconhecida:') + ' ') + n.name + (par ? ' (' + tr('quis dizer') + ' ' + par + '?)' : '')); }
     } else problemas.push((tr('não permitido na fórmula:') + ' ') + n.type.replace('Node', ''));
   });
   const r = problemas.length ? { erro: Array.from(new Set(problemas)).join('; ') } : { ok: true, compilada: no.compile(), variaveis: Array.from(usadas) };
