@@ -463,7 +463,8 @@ function painelObra(id, projetoId) {
         campo('ob-lat', tr('Latitude *'), '<input type="text" inputmode="decimal" id="ob-lat" name="lat" value="' + (tem ? o.lat : '') + '">') +
         campo('ob-lon', tr('Longitude *'), '<input type="text" inputmode="decimal" id="ob-lon" name="lon" value="' + (tem ? o.lon : '') + '">') +
         (PRIMEIRA_VERSAO ? '<input type="hidden" name="raio" value="' + RAIO_PADRAO + '">' : campo('ob-raio', tr('Raio da cerca (m)'), '<input type="number" id="ob-raio" name="raio" min="' + RAIO_MIN + '" max="' + RAIO_MAX + '" step="10" value="' + (o.raio || RAIO_PADRAO) + '">')) +
-      '</div><button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-aqui">' + icone('pino', 16) + tr('Usar a localização atual') + '</button>' +
+      '</div><button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-buscar-endereco">' + icone('pino', 16) + tr('Achar pelo endereço') + '</button> ' +
+      '<button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-aqui">' + icone('pino', 16) + tr('Usar a localização atual') + '</button>' +
     '<h3 class="painel-secao">' + (executa && !PRIMEIRA_VERSAO ? tr('Prazo e diário de obra') : tr('Prazo')) + '</h3><div class="painel-linha">' +
       campo('ob-inicio', tr('Início *'), data('ob-inicio', 'inicio', o.inicio)) + campo('ob-prazo', tr('Prazo (término) *'), data('ob-prazo', 'prazo', o.prazo)) +
       (executa && !PRIMEIRA_VERSAO ? campo('ob-responsavelId', tr('Quem preenche o diário *'), '<select id="ob-responsavelId" name="responsavelId"><option value="">' + tr('Escolha…') + '</option>' + opcoes(preenchem.map((m) => [m.id, m.nome]), o.responsavel_id) + '</select>',

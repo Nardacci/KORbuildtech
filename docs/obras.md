@@ -17,7 +17,7 @@
 | --- | --- |
 | OB-01 | Quem cadastra e edita: a permissão **"Cadastrar e editar obras"** (Administrador e Gestor de obras; ajustável nos perfis). |
 | OB-02 | Campos: nome\*, contratante\* (e dono, se for outro), endereço, cidade\*, estado\*, ZIP, **local no mapa\*** (latitude/longitude), **raio da cerca** do ponto (50 a 2.000 m), início\* e prazo\*, **responsável pelo diário**\*, **dias de trabalho**\*, situação. |
-| OB-03 | O local vem do mapa (clique), da localização atual do aparelho (cadastro feito no canteiro) ou digitado. Ele serve para a cerca do ponto (Crew), o clima do diário e o mapa do dia. |
+| OB-03 | O local vem do **endereço** (botão "Achar pelo endereço", e sozinho ao sair dos campos endereço, cidade, estado e ZIP quando latitude e longitude ainda estão vazias; busca no OpenStreetMap/Nominatim, só EUA), do mapa (clique), da localização atual do aparelho (cadastro feito no canteiro) ou digitado. A busca automática nunca troca uma coordenada já marcada; digitar só uma das coordenadas não move o mapa. Ele serve para a cerca do ponto (Crew), o clima do diário e o mapa do dia. |
 | OB-04 | **Situação**: *em andamento*, *paralisada* ou *concluída*. Só obra **em andamento** cobra diário, aparece no celular do campo e no ponto. Paralisada e concluída continuam no escritório, com o histórico. Nada é apagado. |
 | OB-05 | Toda criação e alteração vai para a **auditoria** (quem, quando, o quê). |
 | OB-06 | **Modelo de etapas**: lista de etapas com a **parte do prazo** (%) de cada uma. Ao criar a obra, escolhe-se um modelo (ou nenhum): as etapas entram em sequência, dividindo o período entre o início e o prazo, e a primeira linha de base é salva. Depois tudo se ajusta no cronograma. Obra sem etapas também pode aplicar um modelo pela tela do cronograma. |
@@ -37,6 +37,5 @@ modelosCronograma[]: { id, nome, etapas: [{ nome, pct }] }   // pct somam 100
 
 ## 4. Próximos passos (fora desta versão)
 
-- Busca do endereço no mapa (geocodificação) — hoje: clique no mapa ou localização atual.
 - Orçamento de mão de obra da obra direto no cadastro (hoje fica em Crew › Custos).
 - Concorrência da construtora para as prestadoras, fechamento que sela o vínculo e canal entre as duas: [`concorrencias.md`](concorrencias.md) — especificada para o protótipo (v2).

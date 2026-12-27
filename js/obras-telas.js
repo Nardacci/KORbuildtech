@@ -96,6 +96,7 @@ export function telaFormObra(moldura, id, projetoId) {
           campo('ob-lon', tr('Longitude *'), '<input type="text" inputmode="decimal" id="ob-lon" name="lon" value="' + (Number.isFinite(lon) ? lon : '') + '">') +
           campo('ob-raio', tr('Raio da cerca (m)'), '<input type="number" id="ob-raio" name="raio" min="' + RAIO_MIN + '" max="' + RAIO_MAX + '" step="10" value="' + raio + '">') +
         '</div>' +
+        '<button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-buscar-endereco">' + icone('pino', 16) + tr('Achar pelo endereço') + '</button> ' +
         '<button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-aqui">' + icone('pino', 16) + tr('Usar a localização atual') + '</button>' +
       '</section>' +
       '<section class="cartao"><h2 class="cartao-titulo">' + (executa ? tr('Prazo e diário de obra') : tr('Prazo')) + '</h2><div class="grade-campos">' +
@@ -146,6 +147,7 @@ export function htmlLocalNoMapa({ lat, lon, raio, dias } = {}) {
       campo('ob-lon', tr('Longitude'), '<input type="text" inputmode="decimal" id="ob-lon" name="lon" value="' + (tem ? centro.lon : '') + '">') +
       campo('ob-raio', tr('Raio da cerca (m)'), '<input type="number" id="ob-raio" name="raio" min="' + RAIO_MIN + '" max="' + RAIO_MAX + '" step="10" value="' + r + '">') +
     '</div>' +
+    '<button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-buscar-endereco">' + icone('pino', 16) + tr('Achar pelo endereço') + '</button> ' +
     '<button type="button" class="btn btn-contorno btn-pequeno" data-acao="obra-aqui">' + icone('pino', 16) + tr('Usar a localização atual') + '</button>' +
     '<fieldset class="dias-obra"><legend class="rotulo-pequeno">' + tr('Dias de trabalho (cobram o diário)') + '</legend>' +
       [1, 2, 3, 4, 5, 6, 0].map((dia) => '<label class="check pequeno"><input type="checkbox" name="diasTrabalho" value="' + dia + '"' + (d.includes(dia) ? ' checked' : '') + '> ' + NOMES_DIAS[dia] + '</label>').join('') + '</fieldset>';
@@ -181,11 +183,66 @@ export async function aposDesenharObras() {
   });
   mapaObra = { marcar };
 }
+/* Lê um campo de coordenada: vazio ou fora do mundo vira NaN (antes, vazio virava 0 e o mapa pulava para 0°, 0°). */
+const lerCoordenada = (id, limite) => {
+  const t = String((document.getElementById(id) || {}).value || '').trim().replace(',', '.');
+  const n = t === '' ? NaN : Number(t);
+  return Number.isFinite(n) && Math.abs(n) <= limite ? n : NaN;
+};
+
+/* Endereço → coordenada (Nominatim / OpenStreetMap, só EUA). Tenta com a rua e, se não achar, só cidade, estado e ZIP. */
+async function geocodificar({ endereco, cidade, estado, zip }) {
+  const consulta = async (partes) => {
+    const q = partes.filter(Boolean).join(', ');
+    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&accept-language=en-US&q=' + encodeURIComponent(q);
+    const controle = new AbortController();
+    const limite = setTimeout(() => controle.abort(), 8000);
+    try {
+      const r = await fetch(url, { signal: controle.signal });
+      if (!r.ok) return null;
+      const j = await r.json();
+      const a = Array.isArray(j) ? j[0] : null;
+      const lat = a ? Number(a.lat) : NaN, lon = a ? Number(a.lon) : NaN;
+      return Number.isFinite(lat) && Number.isFinite(lon) ? { lat: Math.round(lat * 1e6) / 1e6, lon: Math.round(lon * 1e6) / 1e6, exato: !!endereco && partes[0] === endereco } : null;
+    } catch (e) { return null; } finally { clearTimeout(limite); }
+  };
+  return (endereco && (await consulta([endereco, cidade, estado, zip]))) || (await consulta([cidade, estado, zip]));
+}
+
+/* Preenche latitude e longitude a partir do endereço do formulário (projeto ou obra) e leva o mapa para lá. */
+let buscaNumero = 0;
+async function buscarEndereco({ avisar }) {
+  const form = document.querySelector('#form-projeto, #form-obra');
+  if (!form) return;
+  const v = (nome) => String((form.elements[nome] || {}).value || '').trim();
+  const dados = { endereco: v('endereco'), cidade: v('cidade') || v('municipio'), estado: v('estado').toUpperCase(), zip: v('zip') };
+  if (!dados.cidade || !dados.estado) { if (avisar) toast(tr('Preencha a cidade e o estado (e, se tiver, o endereço) para achar o local.')); return; }
+  const minha = ++buscaNumero;
+  if (avisar) toast(tr('Procurando o endereço…'));
+  const achou = await geocodificar(dados);
+  if (minha !== buscaNumero) return;   // uma busca mais nova já saiu
+  const a = document.getElementById('ob-lat'), b = document.getElementById('ob-lon');
+  if (!a || !b) return;
+  if (!achou) { if (avisar) toast(tr('Não achei esse endereço. Marque no mapa ou digite a latitude e a longitude.')); return; }
+  if (!avisar && (a.value.trim() || b.value.trim())) return;   // busca automática nunca troca o que a pessoa já marcou
+  a.value = achou.lat; b.value = achou.lon;
+  if (mapaObra) mapaObra.marcar(achou.lat, achou.lon, true);
+  if (avisar) toast(achou.exato ? tr('Local marcado pelo endereço. Confira no mapa.') : tr('Endereço exato não encontrado: marquei a cidade. Ajuste no mapa.'));
+}
+let esperaBusca = null;
+document.addEventListener('change', (ev) => {
+  if (!ev.target.closest || !ev.target.closest('#form-obra, #form-projeto')) return;
+  if (!['endereco', 'cidade', 'municipio', 'estado', 'zip'].includes(ev.target.name)) return;
+  clearTimeout(esperaBusca);
+  esperaBusca = setTimeout(() => buscarEndereco({ avisar: false }), 600);
+});
+
 // campos digitados e raio refletem no mapa; datas e modelo, na prévia
 document.addEventListener('input', (ev) => {
   if (!ev.target.closest || !ev.target.closest('#form-obra, #form-projeto')) return;
   if (['lat', 'lon', 'raio'].includes(ev.target.name) && mapaObra) {
-    mapaObra.marcar(Number(String(document.getElementById('ob-lat').value).replace(',', '.')), Number(String(document.getElementById('ob-lon').value).replace(',', '.')), ev.target.name !== 'raio');
+    // só mexe no mapa com as DUAS coordenadas válidas: com uma só (ou com o campo vazio) o mapa fica onde está
+    mapaObra.marcar(lerCoordenada('ob-lat', 90), lerCoordenada('ob-lon', 180), ev.target.name !== 'raio');
   }
   if (['inicio', 'prazo'].includes(ev.target.name)) atualizarPrevia();
 });
@@ -251,6 +308,7 @@ export const acoesObras = {
     toast(id ? tr('Obra atualizada.') : tr('Obra criada.'));
     app.ir(pode(usuarioAtual(), 'daily.acompanhar') ? '#/daily/obras/' + r.id : '#/settings/obras');
   },
+  'obra-buscar-endereco'() { return buscarEndereco({ avisar: true }); },
   'obra-aqui'() {
     if (!navigator.geolocation) { toast(tr('Este aparelho não informa a localização.')); return; }
     toast(tr('Buscando a sua localização…'));

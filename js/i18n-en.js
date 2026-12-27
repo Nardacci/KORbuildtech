@@ -4106,4 +4106,10 @@ export const EN = {
   'Valor do projeto': 'Project value',
   'Abrir o Gantt': 'Open the Gantt',
   'Clique num projeto para ver o gráfico': 'Click a project to see its chart',
+  'Achar pelo endereço': 'Find by address',
+  'Preencha a cidade e o estado (e, se tiver, o endereço) para achar o local.': 'Fill in the city and state (and the street address, if you have it) to find the location.',
+  'Procurando o endereço…': 'Looking up the address…',
+  'Não achei esse endereço. Marque no mapa ou digite a latitude e a longitude.': 'Address not found. Click the map or type the latitude and longitude.',
+  'Local marcado pelo endereço. Confira no mapa.': 'Location set from the address. Check it on the map.',
+  'Endereço exato não encontrado: marquei a cidade. Ajuste no mapa.': 'Exact address not found: I marked the city. Adjust it on the map.',
 };
