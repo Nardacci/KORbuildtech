@@ -34,8 +34,10 @@ const nomeDoPerfil = (p) => (p ? (p.chave ? tr(p.nome) : p.nome) : '');
 const descricaoDoPerfil = (p) => (p && p.descricao ? (p.chave ? tr(p.descricao) : p.descricao) : '');
 /* A conta é relida sozinha (renovação do token, idioma gravado, outro aparelho): quem está na área da conta com um formulário em que já
  * mexeu não o vê apagado. As ações da própria pessoa chamam redesenhar() direto e não passam por aqui; as telas de entrada
- * (login, cadastro) ficam de fora, porque precisam trocar de tela quando a sessão muda. */
-const formularioEmEdicao = () => !!(conta.membro && location.hash.startsWith('#/conta') && document.querySelector('#app form[data-sujo]'));
+ * (login, cadastro) ficam de fora, porque precisam trocar de tela quando a sessão muda. A proteção vale em TODAS as telas com a pessoa já dentro da
+ * empresa (projeto, obra, contatos…): antes só valia em #/conta, e voltar de outra janela com o endereço do projeto meio digitado apagava tudo. */
+const TELAS_DE_ENTRADA = /^#\/(entrar|criar-conta|conta-criada|esqueci-senha|aceitar|nova-senha)/;
+const formularioEmEdicao = () => !!(conta.membro && !TELAS_DE_ENTRADA.test(location.hash) && document.querySelector('#app form[data-sujo]'));
 /* O Daily é de app.js (que importa este arquivo): ele entrega aqui a função que resume os diários, para o Início usar os mesmos números do Daily. */
 let resumoDoDaily = () => null;
 export function ligarDailyNoInicio(fn) { resumoDoDaily = fn; }
