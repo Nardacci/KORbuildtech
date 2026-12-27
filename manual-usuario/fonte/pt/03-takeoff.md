@@ -41,7 +41,7 @@ Na aba **Plantas**, envie o PDF. Cada página vira uma **folha** do projeto.
 
 ## Definir e conferir a escala
 
-Antes de medir, cada folha precisa de **escala**. Abra a folha, toque em **Escala** e escolha a escala indicada na própria planta (por exemplo 1/4" = 1'-0").
+Antes de medir, cada folha precisa de **escala**. Abra a folha: na aba **Plantas**, clique no nome dela; ou, na aba **Takeoff**, em **Medir**. Depois toque em **Escala** e escolha a escala indicada na própria planta (por exemplo 1/4" = 1'-0").
 
 ![Definir a escala da folha](img:escala)
 

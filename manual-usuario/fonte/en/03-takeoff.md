@@ -41,7 +41,7 @@ On the **Plans** tab, upload the PDF. Each page becomes a **sheet** of the proje
 
 ## Set and check the scale
 
-Before measuring, each sheet needs a **scale**. Open the sheet, tap **Scale** and pick the scale printed on the plan itself (for example 1/4" = 1'-0").
+Before measuring, each sheet needs a **scale**. Open the sheet: on the **Plans** tab, click its name; or on the **Takeoff** tab, click **Measure**. Then tap **Scale** and pick the scale printed on the plan itself (for example 1/4" = 1'-0").
 
 ![Set the sheet's scale](img:escala)
 

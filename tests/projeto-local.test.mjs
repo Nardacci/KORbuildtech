@@ -54,6 +54,12 @@ await p.fill('#ob-lat', ''); await p.fill('#ob-lon', '');
 await p.fill('[name="endereco"]', 'Rua Inexistente 999'); await p.fill('[name="cidade"]', 'Cidadeninguem'); await p.fill('[name="estado"]', 'ZZ');
 await p.click('[data-acao="obra-buscar-endereco"]'); await p.waitForTimeout(1200);
 verificar(await p.inputValue('#ob-lat') === '' && /Não achei esse endereço/.test(await p.locator('body').innerText()), 'endereço inexistente: avisa e deixa os campos vazios');
+// 6) na aba Plantas o nome da folha abre o desenho (antes era só texto: só a aba Takeoff abria)
+await p.goto('about:blank'); await p.goto(BASE + '#/measure/projeto/pj-casa/plans'); await p.waitForSelector('.tabela-plantas', { timeout: 15000 });
+const linkFolha = p.locator('.tabela-plantas tbody tr td:first-child a[href^="#/measure/folha/"]').first();
+verificar(await linkFolha.count() === 1, 'na aba Plantas o nome da folha é um link para o desenho');
+await linkFolha.click(); await p.waitForTimeout(800);
+verificar(/#\/measure\/folha\//.test(p.url()), 'o link abre a folha para medir', p.url());
 verificar(erros.length === 0, 'nenhum erro de JavaScript' + (erros.length ? ': ' + erros[0] : ''));
 await browser.close();
 console.log(falhas ? falhas + ' falha(s)' : 'Todas as verificações passaram.');
