@@ -75,7 +75,7 @@ O **Gantt** do projeto desenha essas tarefas e, depois que o Daily começa, most
 
 ## Visão geral do projeto
 
-A Visão geral lista os passos e o que falta. Com tudo pronto, o cartão **Obra** libera o botão **Liberar para obra**.
+A Visão geral lista os passos e o que falta. Com tudo pronto, o cartão **Obra** libera o botão **Liberar para obra**. Depois de liberado, o cartão mostra quem liberou e quando, o botão **Abrir no Daily** e a data a partir da qual o diário é cobrado (toque em **Alterar** para mudar). Ao lado ficam o **Resumo** (cliente, tipo, local, estimador, situação) e as **Datas** (hoje, prazo da proposta, início e término previstos, com quantos dias faltam).
 
 ![Visão geral do projeto](img:projeto-visao)
 

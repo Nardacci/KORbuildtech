@@ -602,7 +602,7 @@ await page.selectOption('#pj-obraId', 'nf-jardim');
 await page.click('[data-acao="mz-salvar-projeto"]');
 await page.waitForSelector('.mz-dados');
 verificar((await textoDe('.pg-cab')).includes('Merrimack Valley Builders · para Oliveira Family') && (await textoDe('.mz-dados')).includes('construtora'), 'contratante (a construtora) e dono da obra no projeto');
-verificar((await textoDe('.mz-dados')).includes('em 2 dias') && (await textoDe('.mz-dados')).includes('Residencial Jardim das Flores'), 'prazo da proposta (em 2 dias) e obra vinculada');
+verificar((await textoDe('.mz-datas')).includes('em 2 dias') && (await textoDe('.mz-dados')).includes('Residencial Jardim das Flores'), 'prazo da proposta (em 2 dias) e obra vinculada');
 await page.click('a:has-text("Editar projeto")');
 await page.selectOption('#pj-situacao', 'perdida');
 await page.click('[data-acao="mz-salvar-projeto"]');

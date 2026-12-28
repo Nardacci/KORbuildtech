@@ -96,7 +96,7 @@ export function htmlOverview(p, ajudas) {
       return '<li><span class="mz-passo ' + (x.feito ? 'feito' : i === atual ? 'atual' : '') + '">' + (x.feito ? '✓' : i + 1) + '</span><span class="mz-passo-texto"><b>' + esc(titulo) + '</b><small>' + esc(detalhe(p)) + '</small></span>' +
         '<a class="btn btn-pequeno ' + (i === atual ? 'btn-primario' : 'btn-contorno') + '" href="' + alvo + '">' + esc(acoes[x.id]) + '</a></li>';
     }).join('') + '</ul></section>';
-  return kpis + '<div class="mz-duas-colunas">' + lista + '<div>' + htmlLiberarParaObra(p, nomes) + ajudas.detalhes + htmlMarcos(p) + '</div></div>';
+  return kpis + '<div class="mz-duas-colunas">' + lista + '<div>' + htmlLiberarParaObra(p, nomes) + ajudas.detalhes + htmlMarcos(p, ajudas) + '</div></div>';
 }
 
 /* Liberar para obra: a porta do Daily. Habilita quando as etapas técnicas estão prontas (a proposta é opcional). */
@@ -109,17 +109,24 @@ export function htmlLiberarParaObra(p, nomes = NOMES_PASSO()) {
   const campoInicio = (id, attr) => '<label class="mz-inicio-obra"><span>' + tr('Início da obra') + '</span><input type="date" id="' + id + '" ' + attr + ' value="' + esc(inicioAtual || hoje()) + '"></label>' +
     '<p class="mudo pequeno">' + tr('O diário (RDO) passa a ser cobrado a partir desta data.') + '</p>';
   const corpo = liberado
-    ? '<p class="mudo pequeno">' + tr('Liberado em {data} por {quem}. O projeto está no Daily: diário, histórico e painel.', { data: dataCurta(new Date(p.liberado.em).toISOString().slice(0, 10)), quem: esc(p.liberado.por || '—') }) + '</p>' + campoInicio('pj-inicio-obra-edit', 'data-pj-inicio-obra data-id="' + p.id + '"') +
-      '<div class="btn-linha">' + (PRIMEIRA_VERSAO ? '<a class="btn btn-primario btn-pequeno" href="' + (p.obraId ? '#/daily/obras/' + p.obraId : '#/daily/obras') + '">' + tr('Abrir no Daily') + '</a>' : '') +
-      (temDiario ? '' : '<button type="button" class="btn btn-contorno btn-pequeno" data-acao="pj-voltar-analise" data-id="' + p.id + '">' + tr('Voltar para análise') + '</button>') + '</div>'
+    ? ''
     : '<p class="mudo pequeno">' + (perdido ? tr('Projeto perdido não vai para obra.') : faltam.length ? tr('Falta terminar:') + ' ' + faltam.map((k) => esc(nomes[k][0].toLowerCase())).join(', ') + '.' : tr('Tudo pronto. Ao liberar, o projeto vira a obra e entra no Daily.')) + '</p>' +
       (perdido ? '' : campoInicio('pj-inicio-obra', '')) +
       '<button type="button" class="btn btn-primario btn-pequeno" data-acao="pj-liberar" data-id="' + p.id + '"' + (prontoParaObra(p) ? '' : ' disabled') + '>' + tr('Liberar para obra') + '</button>';
+  if (liberado) {
+    const diaLib = dataCurta(new Date(p.liberado.em).toISOString().slice(0, 10));
+    const irDaily = PRIMEIRA_VERSAO ? '<a class="btn btn-primario btn-pequeno" href="' + (p.obraId ? '#/daily/obras/' + p.obraId : '#/daily/obras') + '">' + tr('Abrir no Daily') + '</a>' : '';
+    return '<section class="cartao mz-liberar liberado"><div class="mz-obra-topo"><div><h2 class="cartao-titulo">' + tr('Obra') + '</h2><span class="etiqueta etiqueta-verde">' + tr('Liberado para obra') + '</span>' +
+      '<p class="mudo pequeno">' + tr('{data} · por {quem}', { data: diaLib, quem: esc(p.liberado.por || '—') }) + '</p></div>' + irDaily + '</div>' +
+      '<div class="mz-obra-rodape"><span class="mudo pequeno">' + tr('Diário cobrado a partir de') + ' <b>' + dataCurta(inicioAtual || hoje()) + '</b></span>' +
+      '<details class="mz-alterar"><summary>' + tr('Alterar') + '</summary><label class="mz-inicio-obra"><span>' + tr('Início da obra') + '</span><input type="date" id="pj-inicio-obra-edit" data-pj-inicio-obra data-id="' + p.id + '" value="' + esc(inicioAtual || hoje()) + '"></label></details></div>' +
+      (temDiario ? '' : '<div class="btn-linha"><button type="button" class="btn btn-contorno btn-pequeno" data-acao="pj-voltar-analise" data-id="' + p.id + '">' + tr('Voltar para análise') + '</button></div>') + '</section>';
+  }
   return '<section class="cartao mz-liberar' + (liberado ? ' liberado' : '') + '"><div class="cartao-cabeca"><h2 class="cartao-titulo">' + tr('Obra') + '</h2>' +
     (liberado ? '<span class="etiqueta etiqueta-verde">' + tr('Liberado para obra') + '</span>' : '<span class="etiqueta etiqueta-neutro">' + tr('Em análise') + '</span>') + '</div>' + corpo + '</section>';
 }
 
-function htmlMarcos(p) {
+function htmlMarcos(p, ajudas) {
   const c = p.cronograma || { tarefas: [], marcos: [] };
   const linhas = [];
   if (p.prazoProposta) linhas.push([p.prazoProposta, tr('Prazo da proposta')]);
@@ -128,8 +135,18 @@ function htmlMarcos(p) {
   if (fins.length) linhas.push([fins[fins.length - 1], tr('Término previsto')]);
   for (const m of c.marcos) if (m.data) linhas.push([m.data, m.nome]);
   linhas.sort((a, b) => a[0].localeCompare(b[0]));
-  return '<section class="cartao"><h2 class="cartao-titulo">' + tr('Próximos marcos') + '</h2>' + (linhas.length
-    ? '<dl class="mz-marcos">' + linhas.map(([d, n]) => '<dt>' + dataCurta(d) + '</dt><dd>' + esc(n) + '</dd>').join('') + '</dl>'
+  const dia = hoje();
+  const quando = (d, nome) => {
+    const n = diasEntre(dia, d);
+    if (n === 0) return tr('hoje');
+    if (n > 0) return tn(n, 'em {n} dia', 'em {n} dias');
+    return nome === tr('Prazo da proposta') && p.situacao !== 'orcamento' ? '' : tn(-n, 'há {n} dia', 'há {n} dias');
+  };
+  const proximo = linhas.findIndex(([d]) => d >= dia);
+  const itens = [['hoje', dia, tr('Hoje'), '']].concat(linhas.map(([d, n], i) => [i === proximo ? 'prox' : d < dia ? 'passou' : '', d, n, quando(d, n)]))
+    .sort((x, y) => x[1].localeCompare(y[1]) || (x[0] === 'hoje' ? -1 : 1));
+  return '<section class="cartao mz-datas"><h2 class="cartao-titulo">' + tr('Datas') + '</h2>' + (linhas.length
+    ? '<ul class="mz-tl">' + itens.map(([k, d, n, q]) => '<li class="' + k + '"><span class="pt"></span><b>' + esc(n) + '</b><span class="d">' + dataCurta(d) + (q ? '<small>' + q + '</small>' : '') + '</span></li>').join('') + '</ul>'
     : '<p class="mudo pequeno">' + tr('Os marcos aparecem aqui quando você monta o cronograma.') + '</p>') + '</section>';
 }
 

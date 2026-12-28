@@ -4114,4 +4114,9 @@ export const EN = {
   'Endereço exato não encontrado: marquei a cidade. Ajuste no mapa.': 'Exact address not found: I marked the city. Adjust it on the map.',
   'Abrir o desenho para medir': 'Open the drawing to measure',
   'quis dizer': 'did you mean',
+  'Datas': 'Dates',
+  '{data} · por {quem}': '{data} · by {quem}',
+  'Diário cobrado a partir de': 'Daily billed from',
+  'Alterar': 'Change',
+  'há {n} dia': '{n} day ago',
 };

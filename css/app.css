@@ -1995,3 +1995,24 @@ table.grade td.acoes-linha { text-align: right; white-space: nowrap; }
 .ini-meio .ini-and-linha .ini-and-barra, .ini-meio .ini-and-linha .ini-and-pct, .ini-meio .ini-and-linha .ini-and-valor { grid-column: 1 / -1; }
 .ini-meio .ini-and-linha:hover, .ini-meio .ini-and-linha.ativa { background: #262a30; }
 @media (max-width: 900px) { .ini-meio { grid-template-columns: 1fr; } }
+
+/* Visão geral do projeto: cartões Obra, Resumo e Datas (modelo A) */
+.mz-obra-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mz-obra-topo .cartao-titulo { margin-bottom: 6px; }
+.mz-obra-topo p { margin: 6px 0 0; }
+.mz-obra-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--borda); }
+.mz-alterar summary { cursor: pointer; color: var(--primario); font-weight: 600; list-style: none; }
+.mz-alterar summary::-webkit-details-marker { display: none; }
+.mz-alterar[open] { flex-basis: 100%; }
+.mz-tl { list-style: none; margin: 12px 0 0; padding: 0; }
+.mz-tl li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding-bottom: 14px; position: relative; }
+.mz-tl li:last-child { padding-bottom: 0; }
+.mz-tl li::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: -2px; width: 2px; background: var(--borda); }
+.mz-tl li:last-child::before { display: none; }
+.mz-tl .pt { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--borda-forte); background: #fff; margin-top: 2px; box-sizing: border-box; }
+.mz-tl .hoje .pt { background: var(--primario); border-color: var(--primario); }
+.mz-tl .prox .pt { border-color: var(--primario); }
+.mz-tl .passou { opacity: .7; }
+.mz-tl .d { color: var(--mudo); font-weight: 600; text-align: right; white-space: nowrap; }
+.mz-tl .d small { display: block; font-weight: 400; font-size: 12px; }
+.cartao-titulo + .mz-dados { margin-top: 12px; }

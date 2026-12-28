@@ -75,7 +75,7 @@ The project's **Gantt** draws these tasks and, once Daily starts, shows the prog
 
 ## Project overview
 
-The Overview lists the steps and what is missing. When everything is ready, the **Job** card enables the **Release for construction** button.
+The Overview lists the steps and what is missing. When everything is ready, the **Job** card enables the **Release for construction** button. Once released, the card shows who released it and when, the **Open in Daily** button and the date the daily log is billed from (tap **Change** to edit it). Next to it are the **Summary** (client, type, location, estimator, status) and the **Dates** (today, proposal deadline, planned start and finish, with the days left).
 
 ![Project overview](img:projeto-visao)
 

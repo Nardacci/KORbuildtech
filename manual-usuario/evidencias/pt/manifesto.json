@@ -1,8 +1,8 @@
 {
   "idioma": "pt",
-  "versao": "v168",
-  "commit": "e395f85",
-  "geradoEm": "2026-11-09T01:58:33.512Z",
+  "versao": "v173",
+  "commit": "8c01d09",
+  "geradoEm": "2026-12-28T08:50:16.386Z",
   "ambiente": "banco local com dados de exemplo (Northfield Builders)",
   "capturas": [
     {
@@ -11,8 +11,8 @@
       "titulo": "Tela de entrada",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:35.786Z",
-      "ms": 759
+      "em": "2026-12-28T08:48:31.071Z",
+      "ms": 762
     },
     {
       "chave": "criar-conta",
@@ -20,8 +20,8 @@
       "titulo": "Criar a conta",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:36.916Z",
-      "ms": 761
+      "em": "2026-12-28T08:48:31.984Z",
+      "ms": 752
     },
     {
       "chave": "sua-empresa",
@@ -29,8 +29,8 @@
       "titulo": "Cadastrar a empresa",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:38.333Z",
-      "ms": 764
+      "em": "2026-12-28T08:48:33.250Z",
+      "ms": 750
     },
     {
       "chave": "inicio",
@@ -38,8 +38,8 @@
       "titulo": "Início",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:41.451Z",
-      "ms": 759
+      "em": "2026-12-28T08:48:36.162Z",
+      "ms": 758
     },
     {
       "chave": "usuarios",
@@ -47,8 +47,8 @@
       "titulo": "Usuários",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:42.741Z",
-      "ms": 766
+      "em": "2026-12-28T08:48:37.169Z",
+      "ms": 761
     },
     {
       "chave": "novo-usuario",
@@ -56,8 +56,8 @@
       "titulo": "Novo usuário",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:44.212Z",
-      "ms": 768
+      "em": "2026-12-28T08:48:38.605Z",
+      "ms": 753
     },
     {
       "chave": "senha-provisoria",
@@ -65,8 +65,8 @@
       "titulo": "Senha provisória",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:45.131Z",
-      "ms": 770
+      "em": "2026-12-28T08:48:39.507Z",
+      "ms": 759
     },
     {
       "chave": "editar-usuario",
@@ -74,8 +74,8 @@
       "titulo": "Editar usuário",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:46.477Z",
-      "ms": 761
+      "em": "2026-12-28T08:48:40.838Z",
+      "ms": 759
     },
     {
       "chave": "perfis",
@@ -83,8 +83,8 @@
       "titulo": "Perfis de acesso",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:47.660Z",
-      "ms": 764
+      "em": "2026-12-28T08:48:41.871Z",
+      "ms": 765
     },
     {
       "chave": "perfil-editor",
@@ -92,8 +92,8 @@
       "titulo": "Editor de perfil",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:48.497Z",
-      "ms": 791
+      "em": "2026-12-28T08:48:42.685Z",
+      "ms": 769
     },
     {
       "chave": "novo-perfil",
@@ -101,8 +101,8 @@
       "titulo": "Novo perfil",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:49.381Z",
-      "ms": 780
+      "em": "2026-12-28T08:48:43.526Z",
+      "ms": 767
     },
     {
       "chave": "contatos",
@@ -110,8 +110,8 @@
       "titulo": "Contatos",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:50.752Z",
-      "ms": 760
+      "em": "2026-12-28T08:48:44.564Z",
+      "ms": 750
     },
     {
       "chave": "contato-painel",
@@ -119,8 +119,8 @@
       "titulo": "Contato",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:51.564Z",
-      "ms": 763
+      "em": "2026-12-28T08:48:45.371Z",
+      "ms": 758
     },
     {
       "chave": "funcoes",
@@ -128,8 +128,8 @@
       "titulo": "Funções",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:53.710Z",
-      "ms": 777
+      "em": "2026-12-28T08:48:47.244Z",
+      "ms": 778
     },
     {
       "chave": "funcao-painel",
@@ -137,8 +137,8 @@
       "titulo": "Função com histórico do valor hora",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:54.556Z",
-      "ms": 784
+      "em": "2026-12-28T08:48:48.069Z",
+      "ms": 770
     },
     {
       "chave": "empresa",
@@ -146,8 +146,8 @@
       "titulo": "Empresa",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:55.736Z",
-      "ms": 755
+      "em": "2026-12-28T08:48:49.102Z",
+      "ms": 753
     },
     {
       "chave": "meu-perfil",
@@ -155,8 +155,8 @@
       "titulo": "Meu perfil",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:56.956Z",
-      "ms": 763
+      "em": "2026-12-28T08:48:50.120Z",
+      "ms": 777
     },
     {
       "chave": "item-novo",
@@ -164,8 +164,8 @@
       "titulo": "Novo item",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:56:58.497Z",
-      "ms": 768
+      "em": "2026-12-28T08:48:51.351Z",
+      "ms": 774
     },
     {
       "chave": "item-precos",
@@ -173,8 +173,8 @@
       "titulo": "Item: preços",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:00.863Z",
-      "ms": 764
+      "em": "2026-12-28T08:48:53.436Z",
+      "ms": 772
     },
     {
       "chave": "assemblies",
@@ -182,8 +182,8 @@
       "titulo": "Assemblies",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:02.718Z",
-      "ms": 753
+      "em": "2026-12-28T08:48:55.168Z",
+      "ms": 758
     },
     {
       "chave": "assembly-editor",
@@ -191,8 +191,8 @@
       "titulo": "Assembly: linhas e fórmulas",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:05.480Z",
-      "ms": 782
+      "em": "2026-12-28T08:48:57.179Z",
+      "ms": 762
     },
     {
       "chave": "projeto-novo",
@@ -200,8 +200,8 @@
       "titulo": "Novo projeto",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:08.509Z",
-      "ms": 766
+      "em": "2026-12-28T08:48:59.885Z",
+      "ms": 762
     },
     {
       "chave": "plantas-vazio",
@@ -209,8 +209,8 @@
       "titulo": "Plantas: enviar",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:11.883Z",
-      "ms": 751
+      "em": "2026-12-28T08:49:03.233Z",
+      "ms": 753
     },
     {
       "chave": "plantas",
@@ -218,8 +218,8 @@
       "titulo": "Plantas enviadas",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:15.735Z",
-      "ms": 791
+      "em": "2026-12-28T08:49:07.052Z",
+      "ms": 785
     },
     {
       "chave": "escala",
@@ -227,8 +227,8 @@
       "titulo": "Definir a escala da folha",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:17.587Z",
-      "ms": 768
+      "em": "2026-12-28T08:49:08.447Z",
+      "ms": 760
     },
     {
       "chave": "escala-conferir",
@@ -236,8 +236,8 @@
       "titulo": "Conferir a escala numa cota",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:18.499Z",
-      "ms": 794
+      "em": "2026-12-28T08:49:09.313Z",
+      "ms": 772
     },
     {
       "chave": "takeoff-assembly",
@@ -245,8 +245,8 @@
       "titulo": "Incluir um assembly no desenho",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:25.962Z",
-      "ms": 778
+      "em": "2026-12-28T08:49:15.344Z",
+      "ms": 763
     },
     {
       "chave": "takeoff",
@@ -254,8 +254,8 @@
       "titulo": "Takeoff: medição no desenho",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:29.180Z",
-      "ms": 767
+      "em": "2026-12-28T08:49:18.525Z",
+      "ms": 769
     },
     {
       "chave": "materiais",
@@ -263,8 +263,8 @@
       "titulo": "Materiais e mão de obra",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:31.870Z",
-      "ms": 776
+      "em": "2026-12-28T08:49:20.867Z",
+      "ms": 760
     },
     {
       "chave": "cronograma",
@@ -272,8 +272,8 @@
       "titulo": "Cronograma",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:37.413Z",
-      "ms": 766
+      "em": "2026-12-28T08:49:25.940Z",
+      "ms": 771
     },
     {
       "chave": "projeto-visao",
@@ -281,8 +281,8 @@
       "titulo": "Visão geral do projeto",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:38.811Z",
-      "ms": 774
+      "em": "2026-12-28T08:49:27.142Z",
+      "ms": 764
     },
     {
       "chave": "proposta",
@@ -290,8 +290,8 @@
       "titulo": "Proposta",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:40.313Z",
-      "ms": 763
+      "em": "2026-12-28T08:49:28.311Z",
+      "ms": 768
     },
     {
       "chave": "liberar",
@@ -299,7 +299,7 @@
       "titulo": "Liberar para obra",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:42.329Z",
+      "em": "2026-12-28T08:49:29.947Z",
       "ms": 776
     },
     {
@@ -308,8 +308,8 @@
       "titulo": "Projeto liberado para obra",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:43.227Z",
-      "ms": 814
+      "em": "2026-12-28T08:49:30.784Z",
+      "ms": 759
     },
     {
       "chave": "daily-hoje",
@@ -317,8 +317,8 @@
       "titulo": "Daily: Hoje",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:46.634Z",
-      "ms": 761
+      "em": "2026-12-28T08:49:33.700Z",
+      "ms": 765
     },
     {
       "chave": "daily-projeto",
@@ -326,8 +326,8 @@
       "titulo": "Daily: o projeto",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:47.472Z",
-      "ms": 763
+      "em": "2026-12-28T08:49:34.495Z",
+      "ms": 749
     },
     {
       "chave": "daily-rdo",
@@ -335,8 +335,8 @@
       "titulo": "Novo RDO",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:56.516Z",
-      "ms": 784
+      "em": "2026-12-28T08:49:43.451Z",
+      "ms": 769
     },
     {
       "chave": "daily-atividade",
@@ -344,8 +344,8 @@
       "titulo": "Atividade ligada à tarefa do cronograma",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:57.901Z",
-      "ms": 796
+      "em": "2026-12-28T08:49:44.786Z",
+      "ms": 776
     },
     {
       "chave": "daily-enviar",
@@ -353,8 +353,8 @@
       "titulo": "Enviar para aprovação",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:57:58.751Z",
-      "ms": 802
+      "em": "2026-12-28T08:49:45.619Z",
+      "ms": 798
     },
     {
       "chave": "daily-enviado",
@@ -362,7 +362,7 @@
       "titulo": "Diário enviado",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:01.199Z",
+      "em": "2026-12-28T08:49:48.051Z",
       "ms": 796
     },
     {
@@ -371,8 +371,8 @@
       "titulo": "Daily: painel",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:04.372Z",
-      "ms": 754
+      "em": "2026-12-28T08:49:50.953Z",
+      "ms": 742
     },
     {
       "chave": "daily-revisar",
@@ -380,8 +380,8 @@
       "titulo": "Revisar o diário",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:05.204Z",
-      "ms": 756
+      "em": "2026-12-28T08:49:51.792Z",
+      "ms": 763
     },
     {
       "chave": "daily-aprovado",
@@ -389,8 +389,8 @@
       "titulo": "Diário aprovado e lacrado",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:07.650Z",
-      "ms": 829
+      "em": "2026-12-28T08:49:54.229Z",
+      "ms": 805
     },
     {
       "chave": "gantt",
@@ -398,8 +398,8 @@
       "titulo": "Gantt com o andamento do diário",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:10.068Z",
-      "ms": 763
+      "em": "2026-12-28T08:49:56.371Z",
+      "ms": 758
     },
     {
       "chave": "bids-vazio",
@@ -407,8 +407,8 @@
       "titulo": "Bids: enviadas (ainda sem licitações)",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:11.983Z",
-      "ms": 767
+      "em": "2026-12-28T08:49:58.010Z",
+      "ms": 742
     },
     {
       "chave": "bids-projeto",
@@ -416,8 +416,8 @@
       "titulo": "Nova concorrência: escolher o projeto",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:13.397Z",
-      "ms": 759
+      "em": "2026-12-28T08:49:59.088Z",
+      "ms": 738
     },
     {
       "chave": "bids-nova",
@@ -425,8 +425,8 @@
       "titulo": "Nova licitação: escopo, prazos, documentos e convidados",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:15.042Z",
-      "ms": 744
+      "em": "2026-12-28T08:50:00.625Z",
+      "ms": 747
     },
     {
       "chave": "bids-enviada",
@@ -434,8 +434,8 @@
       "titulo": "Licitação enviada",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:16.727Z",
-      "ms": 787
+      "em": "2026-12-28T08:50:02.245Z",
+      "ms": 770
     },
     {
       "chave": "bids-lista",
@@ -443,8 +443,8 @@
       "titulo": "Bids: enviadas",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:18.582Z",
-      "ms": 745
+      "em": "2026-12-28T08:50:03.924Z",
+      "ms": 740
     },
     {
       "chave": "bids-recebidas",
@@ -452,8 +452,8 @@
       "titulo": "Bids: recebidas",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:19.952Z",
-      "ms": 754
+      "em": "2026-12-28T08:50:05.025Z",
+      "ms": 743
     },
     {
       "chave": "bids-convite",
@@ -461,8 +461,8 @@
       "titulo": "Convite recebido",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:20.797Z",
-      "ms": 767
+      "em": "2026-12-28T08:50:05.866Z",
+      "ms": 751
     },
     {
       "chave": "bids-proposta",
@@ -470,8 +470,8 @@
       "titulo": "Enviar a proposta pela plataforma",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:24.042Z",
-      "ms": 786
+      "em": "2026-12-28T08:50:08.457Z",
+      "ms": 763
     },
     {
       "chave": "bids-comparar",
@@ -479,8 +479,8 @@
       "titulo": "Comparar as propostas",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:26.663Z",
-      "ms": 749
+      "em": "2026-12-28T08:50:10.740Z",
+      "ms": 745
     },
     {
       "chave": "bids-fechar",
@@ -488,8 +488,8 @@
       "titulo": "Fechar a licitação",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:28.284Z",
-      "ms": 777
+      "em": "2026-12-28T08:50:12.072Z",
+      "ms": 769
     },
     {
       "chave": "bids-venceu",
@@ -497,8 +497,8 @@
       "titulo": "Resultado para a prestadora vencedora",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:30.482Z",
-      "ms": 798
+      "em": "2026-12-28T08:50:13.698Z",
+      "ms": 757
     },
     {
       "chave": "inicio-final",
@@ -506,8 +506,8 @@
       "titulo": "Início com os projetos andando",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:33.360Z",
-      "ms": 2878
+      "em": "2026-12-28T08:50:16.291Z",
+      "ms": 2593
     },
     {
       "chave": "(erros de JavaScript)",
@@ -515,7 +515,7 @@
       "titulo": "Nenhum erro de JavaScript em todo o percurso",
       "ok": true,
       "motivo": "",
-      "em": "2026-11-09T01:58:33.360Z"
+      "em": "2026-12-28T08:50:16.291Z"
     }
   ]
 }

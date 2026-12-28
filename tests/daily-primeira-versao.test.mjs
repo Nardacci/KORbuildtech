@@ -81,7 +81,7 @@ verificar(/Tudo pronto/.test(await texto('.mz-liberar')) && await p.locator('[da
 await p.click('[data-acao="pj-liberar"]');
 await p.waitForTimeout(600);
 t = await texto('.mz-liberar');
-verificar(/Liberado para obra/.test(t) && /Liberado em/.test(t) && await p.locator('[data-acao="pj-voltar-analise"]').count() === 1, 'liberado: etiqueta, data, quem liberou e "Voltar para análise"', t);
+verificar(/Liberado para obra/.test(t) && /por /.test(t) && /Diário cobrado a partir de/.test(t) && await p.locator('[data-acao="pj-voltar-analise"]').count() === 1, 'liberado: etiqueta, data, quem liberou e "Voltar para análise"', t);
 await ir('#/daily/obras', 'main');
 t = await texto();
 verificar(t.includes('Garagem Pereira'), 'liberado para obra, o projeto aparece no Daily sem ninguém cadastrar obra (situação comercial ainda Em orçamento)', t.slice(0, 200));

@@ -193,6 +193,7 @@ try {
     verificar(String(x.inicio_obra).slice(0, 10) === inicioEscolhido && ob && ob.inicio === inicioEscolhido, 'a data escolhida (hoje + 2) vai para projetos.inicio_obra e para o início da obra', { projeto: x.inicio_obra, obra: ob });
     // mudar a data depois de liberar: a obra acompanha
     const novoInicio = somar(hoje(), 1);
+    await p.locator('.mz-alterar summary').click();
     const edita = p.locator('#pj-inicio-obra-edit');
     verificar(await edita.count() === 1 && await edita.inputValue() === inicioEscolhido, 'depois de liberar, o campo "Início da obra" continua na tela, editável', await edita.count() ? await edita.inputValue() : 'sem campo');
     await edita.fill(novoInicio);
